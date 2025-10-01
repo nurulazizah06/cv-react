@@ -1,0 +1,260 @@
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 16px 0;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  will-change: background-color, box-shadow;
+}
+
+.nav.scrolled {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(30px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transform: translateZ(0); /* Force hardware acceleration */
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  cursor: pointer;
+}
+
+.brandMain {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brandSub {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.brandIcon {
+  font-size: 1.2rem;
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+.brandText {
+  font-weight: 900;
+  font-size: 1.25rem;
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  letter-spacing: -0.5px;
+}
+
+.scrolled .brandText {
+  color: var(--text);
+  background: none;
+  -webkit-text-fill-color: var(--text);
+  font-weight: 900;
+}
+
+.brandSubtext {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.scrolled .brandSubtext {
+  color: var(--text-light);
+  font-weight: 800;
+}
+
+@keyframes sparkle {
+  0%, 100% { 
+    opacity: 1; 
+    transform: scale(1);
+  }
+  50% { 
+    opacity: 0.8; 
+    transform: scale(1.1);
+  }
+}
+
+.menu {
+  list-style: none;
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+  transform: translateZ(0); /* Hardware acceleration */
+}
+
+.menu.scrolling {
+  pointer-events: none;
+}
+
+.menu.scrolling .link {
+  opacity: 0.7;
+}
+
+.link {
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.8);
+  padding: 10px 16px;
+  border-radius: 12px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  font-weight: 500;
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.scrolled .link {
+  color: var(--text-light);
+}
+
+.link:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+.scrolled .link:hover {
+  background: rgba(59, 130, 246, 0.1);
+  color: var(--primary);
+}
+
+.link:active {
+  background: rgba(255, 255, 255, 0.4) !important;
+  transform: scale(0.95);
+  transition: all 0.1s ease;
+}
+
+.scrolled .link:active {
+  background: rgba(59, 130, 246, 0.3) !important;
+}
+
+.link.active {
+  background: rgba(255, 255, 255, 0.3);
+  color: white;
+  font-weight: 700;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+  position: relative;
+}
+
+.link.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+}
+
+.scrolled .link.active {
+  background: var(--primary);
+  color: white;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3);
+}
+
+.scrolled .link.active::after {
+  background: white;
+}
+
+.linkIcon {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.linkText {
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+}
+
+.contactBtn {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: white;
+  padding: 10px 20px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+  will-change: transform;
+}
+
+.contactBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+}
+
+/* Mobile Responsive */
+@media (max-width: 1024px) {
+  .menu {
+    gap: 4px;
+  }
+  
+  .link {
+    padding: 8px 12px;
+    font-size: 0.8rem;
+  }
+  
+  .linkText {
+    display: none;
+  }
+  
+  .linkIcon {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+  
+  .brandSubtext {
+    display: none;
+  }
+  
+  .menu {
+    gap: 2px;
+  }
+  
+  .link {
+    padding: 8px 10px;
+  }
+  
+  .contactBtn {
+    padding: 8px 16px;
+    font-size: 0.8rem;
+  }
+}

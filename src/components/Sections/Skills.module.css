@@ -1,0 +1,51 @@
+.skills{
+  padding: 16px;
+  border-radius: var(--radius);
+  background: transparent;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top:12px;
+}
+
+/* progress */
+.progress{
+  height:10px;
+  background: #e6eef0;
+  border-radius: 999px;
+  margin-top:8px;
+  overflow:hidden;
+}
+
+.progressBar{
+  height:100%;
+  background: linear-gradient(90deg,var(--primary),var(--accent));
+  border-radius: inherit;
+  transition: width .6s ease;
+}
+
+.tags{
+  margin-top:10px;
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.tag{
+  padding:6px 8px;
+  background: #f1f5f9;
+  border-radius:8px;
+  font-size:12px;
+  color: var(--muted);
+}
+
+/* responsive */
+@media (max-width: 1000px){
+  .grid{ grid-template-columns: repeat(2,1fr); }
+}
+@media (max-width: 640px){
+  .grid{ grid-template-columns: 1fr; }
+}

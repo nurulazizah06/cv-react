@@ -1,0 +1,19 @@
+.experience{ padding: 16px; border-radius: var(--radius); }
+.timeline{
+  display:flex;
+  gap:16px;
+  flex-direction:column;
+  margin-top:12px;
+}
+
+.item{
+  display:flex;
+  flex-direction:column;
+}
+
+.meta{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.period{ color: var(--muted); font-size:13px; }
